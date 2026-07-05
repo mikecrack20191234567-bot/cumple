@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felices 20 Años</title>
+    <style>
+        /* CONFIGURACIÓN GENERAL */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #020202;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+        }
+
+        /* EFECTO VIÑETA SUAVE (No tapa los rostros) */
+        body::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            box-shadow: inset 0 0 80px rgba(0,0,0,0.85);
+            pointer-events: none; 
+            z-index: 5;
+        }
+
+        /* LADO IZQUIERDO: LANA DEL REY (Blanco y Negro Deslumbrante) */
+        .bg-lana {
+            position: fixed;
+            top: -5%; left: -5%; width: 55%; height: 110%;
+            background-image: url('lana.jpg'); 
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+            /* Filtro nítido, sin blur y con alto contraste B&W */
+            filter: grayscale(1) brightness(0.85) contrast(1.3); 
+            animation: moverFondo 25s infinite alternate ease-in-out;
+        }
+
+        /* LADO DERECHO: BILLIE EILISH (Oscuro y Profundo) */
+        .bg-billie {
+            position: fixed;
+            top: -5%; right: -5%; width: 55%; height: 110%;
+            background-image: url('billie.jpg'); 
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+            /* Filtro oscuro pero totalmente nítido */
+            filter: brightness(0.5) contrast(1.15);
+            animation: moverFondo 25s infinite alternate-reverse ease-in-out; 
+        }
+
+        /* LÍNEA DIVISORIA SUTIL */
+        .separador {
+            position: fixed;
+            top: 0; left: 50%; width: 1px; height: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            z-index: -1;
+        }
+
+        @keyframes moverFondo {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.04) translate(0.5%, 0.5%); }
+        }
+
+        /* CONTENEDOR PRINCIPAL Y BOTÓN */
+        .escena {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+        }
+
+        button {
+            background: rgba(10, 10, 15, 0.75);
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 12px 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-bottom: 40px;
+            transition: all 0.5s ease; 
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            z-index: 20;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        button:hover {
+            background: #ffffff;
+            color: #000000;
+            box-shadow: 0 0 15px rgba(255,255,255,0.8);
+        }
+
+        button.oculto {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px); 
+        }
+
+        /* SOBRE Y CARTA */
+        .sobre-container {
+            position: relative;
+            width: 320px;
+            height: 200px;
+        }
+
+        .sobre-trasero {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #09111e;
+            border-radius: 3px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.9);
+            z-index: 1;
+        }
+
+        .carta-papel {
+            position: absolute;
+            bottom: 5px;
+            left: 5%;
+            width: 90%;
+            height: 95%;
+            background: #fcfaf6; 
+            border-radius: 3px;
+            padding: 25px 20px;
+            box-sizing: border-box;
+            text-align: center;
+            color: #1a1a1a;
+            z-index: 2;
+            transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1), height 1.2s ease;
+        }
+
+        .carta-papel h2 {
+            margin-top: 0;
+            color: #0d1726;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .carta-papel p {
+            font-size: 0.85em;
+            line-height: 1.6;
+            font-style: italic;
+            margin: 5px 0;
+            color: #2b2b2b;
+        }
+
+        .sobre-frente {
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-bottom: 120px solid #0d1726;
+            z-index: 3;
+        }
+
+        .solapa {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 110px solid #122036;
+            z-index: 4;
+            transform-origin: top;
+            transition: transform 0.8s ease, z-index 0.8s;
+        }
+
+        .abierto .solapa {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .abierto .carta-papel {
+            transform: translateY(-140px);
+            height: 300px;
+            z-index: 5;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* PÉTALOS GENERALES */
+        .petalo {
+            position: absolute;
+            width: 12px;
+            height: 22px;
+            border-radius: 12px 0 12px 0;
+            top: -30px;
+            z-index: 6; /* Caen por delante de todo */
+        }
+
+        /* PÉTALOS DE LANA: Blanco Brillante Deslumbrante */
+        .petalo-lana {
+            background: #ffffff;
+            opacity: 0.9;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+        }
+
+        /* PÉTALOS DE BILLIE: Azul Eléctrico y Oscuro */
+        .petalo-billie {
+            background: linear-gradient(135deg, #003366 0%, #0074d9 100%);
+            opacity: 0.8;
+            box-shadow: 0 0 10px rgba(0, 116, 217, 0.6);
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(-5vh) rotate(0deg) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.9; }
+            100% { transform: translateY(105vh) rotate(720deg) translateX(35px); opacity: 0; }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 500px) {
+            .escena { transform: scale(0.85); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-lana"></div>
+    <div class="bg-billie"></div>
+    <div class="separador"></div>
+
+    <audio id="miMusica" src="cumpleaños.mp3"></audio>
+
+    <div class="escena">
+        <button id="btnAbrir">Abrir Carta</button>
+        
+        <div class="sobre-container" id="elSobre">
+            <div class="sobre-trasero"></div>
+            
+            <div class="carta-papel">
+                <h2>Felices 20 Años</h2>
+                <p>"El camino de la vida no se trata de qué tan rápido llegas a tu destino, sino de la sabiduría que recoges y las huellas que dejas en cada paso."</p>
+                <p><br>Que en esta nueva vuelta al sol sigas caminando con luz, dejando tu marca.</p>
+            </div>
+            
+            <div class="sobre-frente"></div>
+            <div class="solapa"></div>
+        </div>
+    </div>
+
+    <script>
+        const boton = document.getElementById('btnAbrir');
+        const sobre = document.getElementById('elSobre');
+        const musica = document.getElementById('miMusica');
+        let abierto = false;
+        let musicaIniciada = false;
+
+        // Inicia música al primer toque en la pantalla
+        document.body.addEventListener('click', () => {
+            if (!musicaIniciada) {
+                musica.play().catch(e => console.log("Audio esperando interacción activa."));
+                musicaIniciada = true;
+            }
+        });
+
+        function crearPetalos() {
+            const cantidadPorLado = 25; 
+            
+            for (let i = 0; i < cantidadPorLado * 2; i++) {
+                let petalo = document.createElement('div');
+                petalo.classList.add('petalo');
+                
+                let tamaño = (Math.random() * 0.6 + 0.45);
+                petalo.style.transform = `scale(${tamaño})`;
+                
+                let duracion = Math.random() * 6 + 6; 
+                let retraso = Math.random() * 6; 
+                petalo.style.animation = `caer ${duracion}s linear ${retraso}s infinite`;
+
+                if (i % 2 === 0) {
+                    // Lado Lana: Pétalos blancos brillantes
+                    petalo.classList.add('petalo-lana');
+                    petalo.style.left = (Math.random() * 47) + 'vw';
+                } else {
+                    // Lado Billie: Pétalos oscuros/azules neón
+                    petalo.classList.add('petalo-billie');
+                    petalo.style.left = (Math.random() * 47 + 53) + 'vw';
+                }
+                
+                document.body.appendChild(petalo);
+            }
+        }
+
+        crearPetalos();
+
+        boton.addEventListener('click', (e) => {
+            e.stopPropagation(); 
+            if (!abierto) {
+                sobre.classList.add('abierto');
+                boton.classList.add('oculto');
+                
+                if (!musicaIniciada) {
+                    musica.play().catch(e => console.log("Error al reproducir audio."));
+                    musicaIniciada = true;
+                }
+                
+                abierto = true;
+            }
+        });
+    </script>
+
+</body>
+</html>
